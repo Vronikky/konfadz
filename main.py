@@ -29,7 +29,7 @@ grammar = r"""
 class ConfTransformer(Transformer):
     def __init__(self):
         super().__init__()
-        self.constants: Dict[str, Any] = {}
+        self.constants: Dict[str, Any] = {} # словарь для хранения
 
     def start(self, items):
         return self.constants  # Возвращаем ВСЕ константы
@@ -90,10 +90,10 @@ def parse_config(config_text: str) -> Dict[str, Any]:
         line, col = e.line, e.column
         context = e.get_context(config_text)
         raise ConfError(f"Синтаксическая ошибка:\n{context}", line, col)
-    except Exception as e:  # Ловим ВСЕ исключения
+    except Exception as e:  # Ловим исключения
         raise ConfError(str(e))
 
-#
+# Конвертирует входной текст конфигурации в YAML
 def convert_to_yaml(config_dict: Dict[str, Any]) -> str:
     return yaml.dump(config_dict, default_flow_style=False, allow_unicode=True, sort_keys=False)
 
